@@ -103,14 +103,14 @@ export function LandingCTA() {
         {/* CTA Content */}
 
         <div className="usus-cta-content">
-          <span className="usus-cta-eyebrow">
-            READY TO GET STARTED?
+          <span className="usus-cta-eyebrow uppercase">
+            Ready to get started?
           </span>
 
           <h2>
-            TURN PRACTICE
+            Turn Practice
             <br />
-            INTO PERFORMANCE.
+            Into Performance.
           </h2>
 
           <p>

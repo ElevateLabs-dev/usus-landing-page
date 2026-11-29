@@ -7,15 +7,12 @@ import {
   ProblemSolution,
   CoreSolutions,
 } from "@/components/landing/problem-solution-core";
-import "@/components/landing/cta-footer.css";
-import "@/components/landing/use-cases.css";
 import {
   LandingCTA,
   LandingFooter,
 } from "@/components/landing/cta-footer";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { UseCases } from "@/components/landing/use-cases";
-import "@/components/landing/how-it-works.css";
 
 
 

@@ -167,7 +167,7 @@ export function AIPoweredTraining() {
           <div className="lg:pb-1">
             <Link
               href="#solutions"
-              className="inline-flex h-11 items-center justify-center gap-3 bg-[var(--usus-primary)] px-6 text-[10px] font-semibold uppercase tracking-wider text-[#F7F6F1] transition-colors hover:bg-[var(--usus-primary-hover)]"
+              className="inline-flex h-11 items-center justify-center gap-3 bg-[var(--usus-primary)] px-6 text-[10px] font-semibold uppercase tracking-wider text-[var(--usus-on-primary)] transition-colors hover:bg-[var(--usus-primary-hover)]"
             >
               Learn More
               <ArrowIcon />

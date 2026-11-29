@@ -97,7 +97,7 @@ export function LandingHero() {
     font-semibold
     uppercase
     tracking-wide
-    text-[#f7f6f1]
+    text-[var(--usus-on-primary)]
     transition-colors
     hover:bg-[var(--usus-primary-hover)]
   "
@@ -156,7 +156,7 @@ export function LandingHero() {
               sm:p-3
             "
           >
-            <div className="relative aspect-video w-full overflow-hidden bg-[#252624]">
+            <div className="relative aspect-video w-full overflow-hidden bg-[var(--usus-surface)]">
 
               <video
                 className="h-full w-full object-contain"

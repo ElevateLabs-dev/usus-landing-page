@@ -113,7 +113,7 @@ export function LandingNavigation() {
               inline-flex h-[40px] items-center justify-center
               bg-[var(--usus-primary)] px-5
               text-[10px] font-semibold uppercase tracking-wider
-              text-[#f7f6f1]
+              text-[var(--usus-on-primary)]
               transition-colors
               hover:bg-[var(--usus-primary-hover)]
             "
@@ -202,7 +202,7 @@ export function LandingNavigation() {
                     flex h-11 items-center justify-center
                     bg-[var(--usus-primary)]
                     text-xs font-semibold uppercase tracking-wide
-                    text-[#f7f6f1]
+                    text-[var(--usus-on-primary)]
                   "
                 >
                   Contact Us Now

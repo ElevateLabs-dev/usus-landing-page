@@ -90,11 +90,11 @@ export function UsusFAQ() {
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         {/* Left column */}
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--usus-primary)]">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--usus-primary)] mb-4">
             Questions
           </p>
 
-          <h2 className="mt-5 max-w-md text-3xl font-medium uppercase leading-tight tracking-[-0.045em] text-[var(--usus-text)] sm:text-4xl">
+          <h2 className="mt-5 max-w-md text-3xl font-medium leading-tight tracking-[-0.045em] text-[var(--usus-text)] sm:text-4xl">
             Frequently
             <br />
             asked questions

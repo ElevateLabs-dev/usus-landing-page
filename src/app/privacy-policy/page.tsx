@@ -1,5 +1,4 @@
 import { LandingCTA, LandingFooter } from "@/components/landing/cta-footer";
-import "@/components/landing/cta-footer.css";
 import { LandingNavigation } from "@/components/landing/navigation";
 import Link from "next/link";
 import type { ReactNode } from "react";

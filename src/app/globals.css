@@ -11,8 +11,8 @@
 
   /* Typography */
   --font-body: "Figtree", Arial, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
-
+  --font-heading: "Figtree", Arial, sans-serif;
+  /* Backward-compatible alias: the brand uses Figtree throughout. */
   /* Brand palette */
   --usus-brand-teal: #263A43;
   --usus-brand-ivory: #F7F6F1;
@@ -48,7 +48,8 @@
   /* Navigation and chrome */
   --usus-sidebar: #FFFFFF;
   --usus-sidebar-hover: #F7F6F1;
-  --usus-sidebar-active: #EAEEEE;
+  --usus-sidebar-active: #263A43;
+  --usus-sidebar-active-text: #F7F6F1;
 
   --usus-header: #FFFFFF;
   --usus-header-border: #E3E1D9;
@@ -99,7 +100,8 @@
 
   --usus-sidebar: #18252B;
   --usus-sidebar-hover: #22333A;
-  --usus-sidebar-active: #22333A;
+  --usus-sidebar-active: #F7F6F1;
+  --usus-sidebar-active-text: #263A43;
 
   --usus-header: #121C21;
   --usus-header-border: #2A3A41;
@@ -146,6 +148,88 @@ body {
     color 180ms ease;
 }
 
+
+/* =========================================================
+   USUS BRAND TYPOGRAPHY SYSTEM
+   Typeface: Figtree only.
+   Weights: Regular 400, Medium 500, SemiBold 600.
+   Brand copy uses sentence case; do not force uppercase globally.
+   ========================================================= */
+
+:root {
+  --usus-font-family: "Figtree", Arial, sans-serif;
+  --usus-display-size: 44px;
+  --usus-heading-size: 28px;
+  --usus-title-size: 18px;
+  --usus-body-size: 16px;
+  --usus-label-size: 14px;
+  --usus-caption-size: 13px;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--usus-font-family) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--usus-font-family) !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: normal;
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--usus-display-size) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.02em !important;
+}
+
+h2 {
+  font-size: var(--usus-heading-size) !important;
+  line-height: 1.15 !important;
+  letter-spacing: normal !important;
+}
+
+h3 {
+  font-size: var(--usus-title-size) !important;
+  line-height: 1.25 !important;
+  letter-spacing: normal !important;
+}
+
+h4, h5, h6 {
+  font-size: var(--usus-label-size) !important;
+  line-height: 1.4 !important;
+  letter-spacing: normal !important;
+}
+
+body {
+  font-size: var(--usus-body-size);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+button,
+[role="button"],
+label,
+th {
+  font-weight: 500;
+}
+
+small,
+figcaption,
+.caption,
+.text-caption {
+  font-size: var(--usus-caption-size);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
 /* =========================================================
    SHARED INTERACTION
    ========================================================= */
@@ -179,6 +263,27 @@ a[aria-disabled="true"] {
 
 .dark .usus-logo-dark {
   display: block;
+}
+
+
+/* =========================================================
+   THEMED NAVIGATION STATES
+   ========================================================= */
+
+[data-sidebar="menu-button"] {
+  color: var(--usus-text);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+[data-sidebar="menu-button"][data-active="true"],
+[data-sidebar="menu-button"][aria-current="page"] {
+  background: var(--usus-sidebar-active);
+  color: var(--usus-sidebar-active-text);
+}
+
+[data-sidebar="menu-button"][data-active="true"] svg,
+[data-sidebar="menu-button"][aria-current="page"] svg {
+  color: var(--usus-sidebar-active-text);
 }
 
 /* =========================================================
@@ -342,8 +447,7 @@ input:-webkit-autofill:active {
   font-style: normal;
   line-height: 1.13;
   letter-spacing: -2.5px;
-  font-weight: 400;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .usus-section-heading h2 span,
@@ -1141,41 +1245,42 @@ input:-webkit-autofill:active {
 }
 
 /* =========================================
-   USUS LANDING PAGE TYPOGRAPHY
+   USUS BRAND TYPOGRAPHY
+   Figtree is the sole typeface across the product.
 ========================================= */
+
+html,
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-body);
+}
 
 .usus-landing {
   font-family: var(--font-body);
   color: var(--usus-text);
 }
 
-/* All headings */
 .usus-landing h1,
 .usus-landing h2,
 .usus-landing h3,
 .usus-landing h4,
 .usus-landing h5,
 .usus-landing h6 {
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  font-weight: 400;
+  font-family: var(--font-heading);
   font-style: normal;
+  font-weight: 600;
 }
 
-/* Body text */
-
-.usus-landing p {
-  font-family: var(--font-body);
-}
-
-/* Labels and interface text */
-
+.usus-landing p,
 .usus-landing button,
 .usus-landing a,
 .usus-landing label,
 .usus-landing .usus-eyebrow,
 .usus-landing .usus-section-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
 }
 
 /* =========================================
@@ -1216,7 +1321,7 @@ input:-webkit-autofill:active {
 
           50% {
             transform: scale(1.07);
-            box-shadow: 0 12px 32px rgba(143, 184, 62, 0.28);
+            box-shadow: 0 12px 32px var(--usus-shadow);
           }
         }
 
@@ -1229,3 +1334,920 @@ input:-webkit-autofill:active {
             animation: none;
           }
         }
+
+/* =========================================================
+   CONSOLIDATED STYLES: components/landing/cta-footer.css
+   ========================================================= */
+
+/* =========================================
+   CTA SECTION
+========================================= */
+
+.usus-cta,
+.usus-footer {
+  background: var(--usus-surface);
+  color: var(--usus-text);
+  font-family: var(--font-body);
+}
+
+.usus-cta {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--usus-border);
+  padding: 100px 5%;
+}
+
+.usus-cta-inner {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 50px;
+}
+
+.usus-cta-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.usus-cta-eyebrow {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--usus-primary);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.usus-cta h2 {
+  margin: 0;
+  color: var(--usus-text);
+  font-family: var(--font-body);
+  font-size: clamp(39px, 4.5vw, 68px);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -2.5px;
+  overflow-wrap: break-word;
+}
+
+.usus-cta-content p {
+  max-width: 470px;
+  margin: 24px 0 30px;
+  color: var(--usus-text-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.usus-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.usus-cta-button {
+  min-height: 48px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border: 1px solid var(--usus-border);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.usus-cta-button span {
+  display: inline-block;
+  font-size: 19px;
+  transition: transform 0.25s ease;
+}
+
+.usus-cta-button:hover span {
+  transform: translateX(4px);
+}
+
+.usus-cta-button.primary {
+  background: var(--usus-primary);
+  border-color: var(--usus-primary);
+  color: var(--usus-on-primary);
+}
+
+.usus-cta-button.primary:hover {
+  background: var(--usus-primary-hover);
+  border-color: var(--usus-primary-hover);
+}
+
+.usus-cta-button.secondary {
+  color: var(--usus-text);
+  background: transparent;
+}
+
+.usus-cta-button.secondary:hover {
+  color: var(--usus-primary);
+  border-color: var(--usus-primary);
+}
+
+.usus-cta-button:focus-visible,
+.usus-footer a:focus-visible {
+  outline: 2px solid var(--usus-primary);
+  outline-offset: 4px;
+}
+
+
+/* =========================================
+   ABSTRACT WAVE
+========================================= */
+
+.usus-cta-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.usus-wave {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  color: var(--usus-text-muted);
+  overflow: visible;
+}
+
+
+/* =========================================
+   WAVE LINE ANIMATION
+========================================= */
+
+.usus-cta-visual .usus-wave-line {
+  animation: ususWaveBreathe 5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--wave-index, 0) * 0.12s);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes ususWaveBreathe {
+  0% {
+    opacity: 0.12;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 0.5;
+  }
+}
+
+
+/* =========================================
+   FLOATING PLUS SIGN ANIMATION
+========================================= */
+
+.usus-cta-visual .usus-plus {
+  display: inline-block;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ususPlusFloat 4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ususPlusFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0.4;
+  }
+
+  25% {
+    transform: translateY(-5px) rotate(5deg) scale(1.1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(15deg) scale(1.3);
+    opacity: 1;
+  }
+
+  75% {
+    transform: translateY(-5px) rotate(5deg) scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.usus-footer {
+  padding: 65px 5% 25px;
+  border-top: 1px solid var(--usus-border);
+}
+
+.usus-footer-inner {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 45px;
+}
+
+.usus-footer-brand {
+  min-width: 0;
+}
+
+.usus-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--usus-text);
+  font-family: var(--font-body);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+}
+
+.usus-logo-mark {
+  color: var(--usus-primary);
+  font-size: 32px;
+}
+
+.usus-footer-brand p {
+  max-width: 320px;
+  margin-top: 18px;
+  color: var(--usus-text-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.usus-footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+}
+
+.usus-footer-column h3 {
+  margin: 5px 0 4px;
+  color: var(--usus-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.usus-footer-column a,
+.usus-footer-bottom a {
+  color: var(--usus-text-muted);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.usus-footer-column a:hover,
+.usus-footer-bottom a:hover {
+  color: var(--usus-primary);
+}
+
+.usus-footer-bottom {
+  width: 100%;
+  max-width: 1400px;
+  margin: 65px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--usus-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: var(--usus-text-muted);
+  font-size: 12px;
+}
+
+.usus-footer-bottom div {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+  .usus-cta {
+    padding: 75px 5%;
+  }
+
+  .usus-cta-inner {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .usus-cta-content {
+    max-width: 650px;
+  }
+
+  .usus-cta-visual {
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  .usus-footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 550px) {
+  .usus-cta {
+    padding: 65px 6%;
+  }
+
+  .usus-cta-eyebrow {
+    margin-bottom: 18px;
+    font-size: 10px;
+    letter-spacing: 1.7px;
+  }
+
+  .usus-cta h2 {
+    font-size: clamp(34px, 9vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+  }
+
+  .usus-cta-content p {
+    margin: 20px 0 25px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .usus-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .usus-cta-button {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  .usus-cta-visual {
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  .usus-wave {
+    width: 100%;
+  }
+
+  /* Footer */
+
+  .usus-footer {
+    padding: 50px 6% 20px;
+  }
+
+  .usus-footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 20px;
+  }
+
+  .usus-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .usus-footer-logo {
+    font-size: 25px;
+  }
+
+  .usus-footer-brand p {
+    max-width: 100%;
+    font-size: 13px;
+  }
+
+  .usus-footer-column {
+    gap: 14px;
+  }
+
+  .usus-footer-column h3 {
+    font-size: 12px;
+  }
+
+  .usus-footer-column a {
+    font-size: 12px;
+  }
+
+  .usus-footer-bottom {
+    margin-top: 45px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .usus-footer-bottom div {
+    flex-wrap: wrap;
+    gap: 15px 20px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 360px) {
+  .usus-cta {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .usus-cta h2 {
+    font-size: 32px;
+    letter-spacing: -1.2px;
+  }
+
+  .usus-footer-inner {
+    gap: 30px 14px;
+  }
+
+  .usus-footer-bottom div {
+    gap: 12px;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .usus-cta-visual .usus-plus,
+  .usus-cta-visual .usus-wave-line {
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .usus-cta-button,
+  .usus-cta-button span,
+  .usus-footer-column a,
+  .usus-footer-bottom a {
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   CONSOLIDATED STYLES: components/landing/how-it-works.css
+   ========================================================= */
+
+/* HOW IT WORKS */
+
+.usus-how {
+  padding: 100px 5%;
+  background: var(--usus-background);
+  color: var(--usus-text);
+  font-family: var(--font-body);
+}
+
+.usus-how-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* SECTION HEADING */
+
+.usus-how-heading {
+  max-width: 750px;
+  margin: 0 auto 75px;
+  text-align: center;
+}
+
+.usus-how-label {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--usus-primary);
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.usus-how-heading h2 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(32px, 4.5vw, 52px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+}
+
+.usus-how-heading > p {
+  max-width: 600px;
+  margin: 20px auto 0;
+  color: var(--usus-text-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* TIMELINE */
+
+.usus-timeline {
+  position: relative;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.usus-timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--usus-border);
+  transform: translateX(-50%);
+}
+
+.usus-timeline-row {
+  position: relative;
+  min-height: 180px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+  align-items: center;
+}
+
+/* NUMBER MARKERS */
+
+.usus-timeline-number {
+  position: relative;
+  z-index: 2;
+  grid-column: 2;
+  grid-row: 1;
+  width: 46px;
+  height: 46px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  background: var(--usus-background);
+  border: 1px solid var(--usus-primary);
+  color: var(--usus-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+/* TIMELINE CARDS */
+
+.usus-timeline-card {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  grid-row: 1;
+  padding: 28px;
+  background: var(--usus-surface);
+  border: 1px solid var(--usus-border);
+}
+
+.usus-timeline-card.left {
+  grid-column: 1;
+}
+
+.usus-timeline-card.right {
+  grid-column: 3;
+}
+
+/* HORIZONTAL CONNECTORS */
+
+.usus-timeline-card.left::after,
+.usus-timeline-card.right::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 36px;
+  height: 1px;
+  background: var(--usus-border);
+}
+
+.usus-timeline-card.left::after {
+  right: -37px;
+}
+
+.usus-timeline-card.right::before {
+  left: -37px;
+}
+
+/* CARD LABELS AND SVG ICONS */
+
+.usus-timeline-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--usus-primary);
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.usus-timeline-label svg {
+  flex-shrink: 0;
+}
+
+/* CARD CONTENT */
+
+.usus-timeline-card h3 {
+  margin: 18px 0 10px;
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.usus-timeline-card p {
+  margin: 0;
+  color: var(--usus-text-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .usus-how {
+    padding: 70px 6%;
+  }
+
+  .usus-how-heading {
+    margin-bottom: 45px;
+    text-align: left;
+  }
+
+  .usus-how-heading h2 {
+    font-size: clamp(29px, 8vw, 38px);
+  }
+
+  .usus-how-heading > p {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .usus-timeline-line {
+    left: 21px;
+  }
+
+  .usus-timeline-row {
+    min-height: 170px;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 18px;
+    padding-bottom: 25px;
+  }
+
+  .usus-timeline-number {
+    grid-column: 1;
+    width: 42px;
+    height: 42px;
+  }
+
+  .usus-timeline-card.left,
+  .usus-timeline-card.right {
+    grid-column: 2;
+  }
+
+  /* Hide horizontal connectors on mobile */
+
+  .usus-timeline-card.left::after,
+  .usus-timeline-card.right::before {
+    display: none;
+  }
+
+  .usus-timeline-card {
+    padding: 22px;
+  }
+}
+
+/* =========================================================
+   CONSOLIDATED STYLES: components/landing/use-cases.css
+   ========================================================= */
+
+/* =========================================
+   USUS USE CASES
+========================================= */
+
+.usus-use-cases {
+  padding: 110px 0;
+  background: var(--usus-background);
+  color: var(--usus-text);
+  font-family: var(--font-body);
+}
+
+.usus-use-cases-inner {
+  width: min(1240px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+/* SECTION HEADING */
+
+.usus-use-cases-heading {
+  max-width: 750px;
+  margin-bottom: 55px;
+}
+
+.usus-use-cases-label {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--usus-primary);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.usus-use-cases-heading h2 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+.usus-use-cases-heading p {
+  max-width: 570px;
+  margin: 20px 0 0;
+  color: var(--usus-text-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* USE CASE GRID */
+
+.usus-use-case-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* USE CASE CARDS */
+
+.usus-use-case-card {
+  display: flex;
+  min-width: 0;
+  min-height: 270px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 25px;
+  border: 1px solid var(--usus-border);
+  background: var(--usus-surface);
+  color: var(--usus-text);
+}
+
+.usus-use-case-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.usus-use-case-top span {
+  color: var(--usus-text-soft);
+  font-family: var(--font-body);
+  font-size: 12px;
+}
+
+.usus-use-case-top svg {
+  color: var(--usus-primary);
+}
+
+.usus-use-case-card h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.usus-use-case-card p {
+  margin: 0;
+  color: var(--usus-text-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.usus-use-case-arrow {
+  align-self: flex-end;
+  margin-top: 20px;
+  color: var(--usus-primary);
+}
+
+/* IMPACT STRIP */
+
+.usus-impact-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 24px;
+  border: 1px solid var(--usus-border);
+  background: var(--usus-surface);
+}
+
+.usus-impact-strip > div {
+  padding: 28px;
+}
+
+.usus-impact-strip > div + div {
+  border-left: 1px solid var(--usus-border);
+}
+
+.usus-impact-strip span {
+  color: var(--usus-primary);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.usus-impact-strip h3 {
+  margin: 14px 0 8px;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.usus-impact-strip p {
+  margin: 0;
+  color: var(--usus-text-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .usus-use-case-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .usus-use-cases {
+    padding: 75px 0;
+  }
+
+  .usus-use-cases-inner {
+    width: calc(100% - 36px);
+  }
+
+  .usus-use-cases-heading {
+    margin-bottom: 35px;
+  }
+
+  .usus-use-cases-heading h2 {
+    font-size: clamp(30px, 8vw, 40px);
+    letter-spacing: -1.5px;
+  }
+
+  .usus-use-cases-heading p {
+    font-size: 14px;
+  }
+
+  .usus-use-case-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .usus-use-case-card {
+    min-height: 230px;
+    padding: 22px;
+  }
+
+  .usus-impact-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .usus-impact-strip > div {
+    padding: 24px;
+  }
+
+  .usus-impact-strip > div + div {
+    border-top: 1px solid var(--usus-border);
+    border-left: none;
+  }
+}

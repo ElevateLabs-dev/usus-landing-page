@@ -69,9 +69,9 @@ export function PricingSection() {
         {/* Three-column layout */}
         <div className="grid grid-cols-2 border border-[var(--usus-border)] md:grid-cols-3">
           {/* Introductory Card */}
-          <article className="col-span-2 flex min-w-0 flex-col justify-between bg-[var(--usus-primary)] p-6 text-[#F7F6F1] sm:p-8 md:col-span-1">
+          <article className="col-span-2 flex min-w-0 flex-col justify-between bg-[var(--usus-primary)] p-6 text-[var(--usus-on-primary)] sm:p-8 md:col-span-1">
             <div>
-              <p className="mb-8 text-xs font-semibold uppercase tracking-[0.18em] text-[#F7F6F1]/70">
+              <p className="mb-8 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--usus-on-primary)]/70">
                 The USUS Approach
               </p>
 
@@ -79,7 +79,7 @@ export function PricingSection() {
                 Learning that translates into action.
               </h3>
 
-              <p className="mt-6 max-w-sm text-sm leading-7 text-[#F7F6F1]/80">
+              <p className="mt-6 max-w-sm text-sm leading-7 text-[var(--usus-on-primary)]/80">
                 Real growth comes from practice. USUS helps individuals and
                 teams develop practical skills through realistic role-play,
                 meaningful feedback and continuous improvement.
@@ -87,9 +87,9 @@ export function PricingSection() {
             </div>
 
             <div className="mt-12">
-              <div className="mb-5 h-px w-full bg-[#F7F6F1]/20" />
+              <div className="mb-5 h-px w-full bg-[var(--usus-on-primary)]/20" />
 
-              <p className="text-sm leading-6 text-[#F7F6F1]/80">
+              <p className="text-sm leading-6 text-[var(--usus-on-primary)]/80">
                 Less guesswork.
                 <br />
                 More confidence.
@@ -101,7 +101,7 @@ export function PricingSection() {
             href={`${appUrl}/onboarding`}
   target="_blank"
   rel="noopener noreferrer"
-                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#F7F6F1] transition-opacity hover:opacity-75"
+                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--usus-on-primary)] transition-opacity hover:opacity-75"
               >
                 Get started with USUS
                 <span aria-hidden="true">→</span>
@@ -131,7 +131,7 @@ export function PricingSection() {
                   </h3>
 
                   {plan.recommended && (
-                    <span className="bg-[var(--usus-primary)] px-2 py-1 text-[9px] font-semibold uppercase tracking-wide text-[#F7F6F1]">
+                    <span className="bg-[var(--usus-primary)] px-2 py-1 text-[9px] font-semibold uppercase tracking-wide text-[var(--usus-on-primary)]">
                       Recommended
                     </span>
                   )}
@@ -164,7 +164,7 @@ export function PricingSection() {
                 href={plan.href}
                 className={`mt-5 flex min-h-12 w-full items-center justify-center gap-2 px-2 text-center text-sm font-semibold transition-opacity hover:opacity-85 ${
                   plan.recommended
-                    ? "bg-[var(--usus-primary)] text-[#F7F6F1]"
+                    ? "bg-[var(--usus-primary)] text-[var(--usus-on-primary)]"
                     : "border border-[var(--usus-border)] bg-[var(--usus-background)] text-[var(--usus-text)]"
                 }`}
               >
